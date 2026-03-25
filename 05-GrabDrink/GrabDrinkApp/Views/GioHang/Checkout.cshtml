@@ -1,0 +1,35 @@
+@model GrabDrinkApp.Models.CheckoutViewModel
+@{ ViewData["Title"] = "Thanh toán"; }
+
+<h1>📦 Xác nhận đơn hàng</h1>
+
+<div class="card">
+    <h3>Đồ uống đã chọn</h3>
+    @foreach (var item in Model.GioHang)
+    {
+        <p>@item.TenDoUong x@item.SoLuong — <b>@((item.Gia * item.SoLuong).ToString("N0"))₫</b></p>
+    }
+    <hr />
+    <p style="font-size: 18px;">Tổng: <b style="color: #00b14f;">@Model.TongTien.ToString("N0")₫</b></p>
+</div>
+
+<div class="card">
+    <h3>Thông tin giao hàng</h3>
+    <form method="post" action="/GioHang/DatHang">
+        @Html.AntiForgeryToken()
+
+        <div style="margin-bottom: 12px;">
+            <label><b>Địa chỉ giao hàng:</b></label><br />
+            <input type="text" name="DiaChi" value="@Model.DiaChi" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px;" />
+            <span style="color: red;">@Html.ValidationMessage("DiaChi")</span>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+            <label><b>Số điện thoại:</b></label><br />
+            <input type="text" name="SoDienThoai" value="@Model.SoDienThoai" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px;" />
+            <span style="color: red;">@Html.ValidationMessage("SoDienThoai")</span>
+        </div>
+
+        <button type="submit" class="btn btn-green" style="font-size: 16px; padding: 12px 30px;">✅ Xác nhận đặt hàng</button>
+    </form>
+</div>

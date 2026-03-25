@@ -1,0 +1,23 @@
+@model GrabDrinkApp.Models.DonHang
+@{ ViewData["Title"] = "Đặt hàng thành công!"; }
+
+<div style="text-align: center; padding: 40px;">
+    <h1 style="color: #00b14f;">🎉 Đặt hàng thành công!</h1>
+    <p style="font-size: 18px;">Mã đơn: <b>#@Model.Id</b></p>
+    <p>Trạng thái: <b style="color: #ff6f00;">@Model.TrangThai</b></p>
+
+    <div class="card" style="display: inline-block; text-align: left; margin-top: 20px;">
+        <h3>Chi tiết đơn hàng</h3>
+        @foreach (var ct in Model.ChiTietDons)
+        {
+            <p>@ct.DoUong?.TenDoUong x@ct.SoLuong — @((ct.DonGia * ct.SoLuong).ToString("N0"))₫</p>
+        }
+        <hr />
+        <p style="font-size: 18px;">Tổng: <b style="color: #00b14f;">@Model.TongTien.ToString("N0")₫</b></p>
+        <p>📍 @Model.DiaChi</p>
+        <p>📱 @Model.SoDienThoai</p>
+    </div>
+
+    <br /><br />
+    <a href="/" class="btn btn-green">Quay về menu</a>
+</div>

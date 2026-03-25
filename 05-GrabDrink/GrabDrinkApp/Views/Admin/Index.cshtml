@@ -1,0 +1,21 @@
+@{ ViewData["Title"] = "Admin Dashboard"; }
+
+<h1>⚙️ Admin Dashboard</h1>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0;">
+    <div class="card" style="text-align: center;">
+        <h2 style="color: #00b14f;">@ViewBag.TongDoUong</h2>
+        <p>Đồ uống</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h2 style="color: #ff6f00;">@ViewBag.TongDonHang</h2>
+        <p>Đơn hàng</p>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h2 style="color: #e53935;">@(((decimal)ViewBag.DoanhThu).ToString("N0"))₫</h2>
+        <p>Doanh thu</p>
+    </div>
+</div>
+
+<a href="/Admin/DoUong" class="btn btn-green">Quản lý đồ uống</a>
+<a href="/Admin/DonHang" class="btn btn-orange" style="margin-left: 8px;">Quản lý đơn hàng</a>

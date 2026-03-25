@@ -1,0 +1,32 @@
+@model GrabDrinkApp.Models.DoUong
+@{ ViewData["Title"] = "Thêm đồ uống"; }
+
+<h1>+ Thêm đồ uống mới</h1>
+<div class="card">
+    <form method="post" action="/Admin/ThemDoUong">
+        @Html.AntiForgeryToken()
+        <div style="margin-bottom: 12px;">
+            <label><b>Tên đồ uống:</b></label><br />
+            <input type="text" name="TenDoUong" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label><b>Mô tả:</b></label><br />
+            <textarea name="MoTa" rows="3" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label><b>Giá (VNĐ):</b></label><br />
+            <input type="number" name="Gia" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label><b>Danh mục:</b></label><br />
+            <select name="DanhMucId" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                @foreach (var dm in ViewBag.DanhMucs as List<GrabDrinkApp.Models.DanhMuc>)
+                {
+                    <option value="@dm.Id">@dm.TenDanhMuc</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-green">💾 Lưu</button>
+        <a href="/Admin/DoUong" style="margin-left: 12px;">Hủy</a>
+    </form>
+</div>

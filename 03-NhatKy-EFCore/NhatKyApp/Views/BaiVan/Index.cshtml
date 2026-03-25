@@ -1,0 +1,27 @@
+@model List<NhatKyApp.Models.BaiVan>
+@{ ViewData["Title"] = "Nhật Ký Viết Văn"; }
+
+<div style="max-width: 800px; margin: 30px auto; font-family: 'Segoe UI', sans-serif;">
+    <h1>📔 Nhật Ký Viết Văn</h1>
+    <a href="/BaiVan/Create" style="display: inline-block; padding: 10px 20px; background: #4CAF50; color: white; text-decoration: none; border-radius: 6px; margin-bottom: 20px;">✏️ Viết bài mới</a>
+
+    @if (!Model.Any())
+    {
+        <p style="color: gray;">Chưa có bài viết nào. Hãy viết bài đầu tiên!</p>
+    }
+
+    @foreach (var bai in Model)
+    {
+        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: #fafafa;">
+            <h3 style="margin: 0;">@bai.TieuDe</h3>
+            <small style="color: gray;">@bai.NgayTao.ToString("dd/MM/yyyy HH:mm")</small>
+            <p style="margin-top: 8px;">@(bai.NoiDung.Length > 100 ? bai.NoiDung[..100] + "..." : bai.NoiDung)</p>
+            <a href="/BaiVan/Detail/@bai.Id">Xem</a> |
+            <a href="/BaiVan/Edit/@bai.Id">Sửa</a> |
+            <form method="post" action="/BaiVan/Delete/@bai.Id" style="display: inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" style="color: red; border: none; background: none; cursor: pointer;" onclick="return confirm('Xóa bài này?')">Xóa</button>
+            </form>
+        </div>
+    }
+</div>

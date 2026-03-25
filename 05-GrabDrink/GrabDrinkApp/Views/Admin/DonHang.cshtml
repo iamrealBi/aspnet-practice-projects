@@ -1,0 +1,34 @@
+@model List<GrabDrinkApp.Models.DonHang>
+@{ ViewData["Title"] = "Quản lý đơn hàng"; }
+
+<h1>📦 Quản lý đơn hàng</h1>
+
+@foreach (var don in Model)
+{
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <b>Đơn #@don.Id</b> — @don.NgayDat.ToString("dd/MM HH:mm")
+                <br />📍 @don.DiaChi | 📱 @don.SoDienThoai
+            </div>
+            <div>
+                <b style="color: @(don.TrangThai == "Hoàn thành" ? "#00b14f" : "#ff6f00")">@don.TrangThai</b>
+                <br /><b>@don.TongTien.ToString("N0")₫</b>
+            </div>
+        </div>
+        <div style="margin-top: 8px; font-size: 14px; color: #666;">
+            @foreach (var ct in don.ChiTietDons)
+            {
+                <span>@ct.DoUong?.TenDoUong x@ct.SoLuong | </span>
+            }
+        </div>
+        <div style="margin-top: 8px;">
+            <form method="post" action="/Admin/CapNhatTrangThai" style="display: inline;">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@don.Id" />
+                <button type="submit" name="trangThai" value="Đang giao" class="btn btn-orange" style="font-size: 12px;">Đang giao</button>
+                <button type="submit" name="trangThai" value="Hoàn thành" class="btn btn-green" style="font-size: 12px;">Hoàn thành</button>
+            </form>
+        </div>
+    </div>
+}

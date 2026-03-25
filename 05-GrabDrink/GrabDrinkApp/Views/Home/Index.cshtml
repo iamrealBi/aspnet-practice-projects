@@ -1,0 +1,26 @@
+@model List<GrabDrinkApp.Models.DanhMuc>
+@{ ViewData["Title"] = "Menu đồ uống"; }
+
+<h1 style="text-align: center; margin: 20px 0;">🧋 Menu Đặt Nước</h1>
+
+@foreach (var dm in Model)
+{
+    <h2 style="margin: 20px 0 12px; color: #00b14f;">@dm.TenDanhMuc</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+        @foreach (var doUong in dm.DoUongs)
+        {
+            <div class="card">
+                <h3>@doUong.TenDoUong</h3>
+                <p style="color: #666; font-size: 14px; margin: 6px 0;">@doUong.MoTa</p>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px;">
+                    <span style="font-size: 20px; font-weight: bold; color: #00b14f;">@doUong.Gia.ToString("N0")₫</span>
+                    <form method="post" action="/GioHang/Them">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="doUongId" value="@doUong.Id" />
+                        <button type="submit" class="btn btn-green">🛒 Thêm</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}

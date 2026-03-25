@@ -1,0 +1,37 @@
+@model HelloWorldApp.Models.OSInfo
+
+@{
+    ViewData["Title"] = "Thông tin Server";
+}
+
+<div style="max-width: 600px; margin: 40px auto; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; border-radius: 16px; color: white; font-family: 'Segoe UI', sans-serif;">
+    <h1 style="text-align: center;">🖥️ Thông tin Máy Chủ</h1>
+    <hr style="border-color: rgba(255,255,255,0.3);" />
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="padding: 12px; font-weight: bold;">💻 Hệ điều hành:</td>
+            <td style="padding: 12px;">@Model.TenHeDieuHanh</td>
+        </tr>
+        <tr style="background: rgba(255,255,255,0.1);">
+            <td style="padding: 12px; font-weight: bold;">⚙️ Số luồng CPU:</td>
+            <td style="padding: 12px;">@Model.SoLuongCPU luồng</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; font-weight: bold;">🏷️ Tên máy:</td>
+            <td style="padding: 12px;">@Model.TenMay</td>
+        </tr>
+        <tr style="background: rgba(255,255,255,0.1);">
+            <td style="padding: 12px; font-weight: bold;">🧠 RAM khả dụng:</td>
+            <td style="padding: 12px;">@Model.RamMB MB</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px; font-weight: bold;">⏰ Thời gian server:</td>
+            <td style="padding: 12px;">@Model.ThoiGianServer</td>
+        </tr>
+    </table>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="/" style="color: white; text-decoration: underline;">← Quay về trang chủ</a>
+    </div>
+</div>

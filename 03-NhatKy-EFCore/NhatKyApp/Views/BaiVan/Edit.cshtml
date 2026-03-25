@@ -1,0 +1,24 @@
+@model NhatKyApp.Models.BaiVan
+@{ ViewData["Title"] = "Sửa bài"; }
+
+<div style="max-width: 600px; margin: 30px auto; font-family: 'Segoe UI', sans-serif;">
+    <h1>🔧 Sửa bài viết</h1>
+    <form method="post" action="/BaiVan/Edit/@Model.Id">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="NgayTao" value="@Model.NgayTao.ToString("o")" />
+
+        <div style="margin-bottom: 16px;">
+            <label><b>Tiêu đề:</b></label><br />
+            <input type="text" name="TieuDe" value="@Model.TieuDe" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        </div>
+
+        <div style="margin-bottom: 16px;">
+            <label><b>Nội dung:</b></label><br />
+            <textarea name="NoiDung" rows="8" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">@Model.NoiDung</textarea>
+        </div>
+
+        <button type="submit" style="padding: 10px 24px; background: #FF9800; color: white; border: none; border-radius: 6px; cursor: pointer;">💾 Cập nhật</button>
+        <a href="/BaiVan" style="margin-left: 12px;">Hủy</a>
+    </form>
+</div>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — GrabDrink 🧋</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; }
+        .navbar { background: linear-gradient(135deg, #00b14f, #009643); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+        .navbar a { color: white; text-decoration: none; margin-right: 18px; font-weight: 500; }
+        .navbar a:hover { text-decoration: underline; }
+        .navbar .brand { font-size: 22px; font-weight: bold; }
+        .container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+        .btn { padding: 8px 18px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+        .btn-green { background: #00b14f; color: white; }
+        .btn-orange { background: #ff6f00; color: white; }
+        .btn-red { background: #e53935; color: white; }
+        .btn:hover { opacity: 0.85; }
+        .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div>
+            <a href="/" class="brand">🧋 GrabDrink</a>
+            <a href="/">Menu</a>
+            <a href="/GioHang">🛒 Giỏ hàng</a>
+        </div>
+        <div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a href="#">Xin chào, @User.Identity.Name!</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a href="/Admin">⚙ Admin</a>
+                }
+                <form method="post" action="/Identity/Account/Logout" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn" style="background:transparent;color:white;border:1px solid white;">Đăng xuất</button>
+                </form>
+            }
+            else
+            {
+                <a href="/Identity/Account/Login">Đăng nhập</a>
+                <a href="/Identity/Account/Register">Đăng ký</a>
+            }
+        </div>
+    </nav>
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>
